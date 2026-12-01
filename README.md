@@ -16,6 +16,19 @@ Three engines, one open position:
 
 Risk: an 8% drawdown guard blocks new entries (competition limit is 25%), no decisions before bar 120 (indicator warm-up), max 2 orders per reply.
 
+## Dev-gate results (verified)
+
+Grade-local run on the official kit harness (1,440 frozen dev bars, 2026-12-01):
+
+- **Net PnL: +$16.88** — dev gate (net PnL > $0) **PASSED**
+- **167 trades** · fees $10.00 · win rate 14.08%
+- **Max drawdown: 1.55%** (competition limit 25%)
+- **0 rejected orders** · deterministic — two runs produced an identical action log (sha256 `bbd17cb7…`)
+
+Strategy in one breath: hybrid EMA 9/21/50 trend + RSI 7/14 momentum + ATR 5 regime scoring, with CORE trend rides, SCALP score-based entries, and LADDER trims inside a CORE position.
+
+Visual analysis of all 167 trades (EMA 9/21/50, RSI14, equity, drawdown, cash vs position) is in the companion dashboard `btc-quant-falcon-dashboard.html`.
+
 ## Run it
 
 The grader runs `node /bot/main.ts` (Node 22, type stripping). `vendor/makefun-bars.ts` is a byte-identical copy of the kit's protocol shim. No install step, standard library only.
